@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09251b">
+<title>HASINI DHABA | Menu</title>
+<style>
+:root {
+  --green:#09251b;
+  --gold:#d7b65b;
+  --cream:#f7f0dc;
+  --red:#8f2632;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:145px}
+body{
+ margin:0;background:var(--green);color:var(--cream);
+ font-family:Georgia,serif;
+}
+header{
+ padding:26px 16px 20px;text-align:center;
+ background:linear-gradient(135deg,#071a13,#16412e);
+ border-bottom:2px solid var(--gold);
+}
+.brand{
+ font-size:clamp(32px,7vw,52px);
+ font-weight:bold;letter-spacing:2px;
+ color:var(--gold);margin:0;
+}
+.tagline{letter-spacing:3px;font-size:12px}
+.contact-top{
+ margin-top:15px;display:flex;
+ justify-content:center;gap:10px;flex-wrap:wrap;
+}
+.contact-top a,.action{
+ text-decoration:none;background:var(--gold);
+ color:#10271c;padding:10px 16px;
+ border-radius:30px;font-weight:bold;
+}
+nav{
+ position:sticky;top:0;z-index:10;
+ background:#0b281d;border-bottom:1px solid var(--gold);
+ padding:10px;display:flex;gap:9px;
+ overflow-x:auto;white-space:nowrap;
+}
+nav a{
+ color:var(--gold);text-decoration:none;
+ font-size:14px;font-weight:bold;
+ padding:8px 10px;border:1px solid #876f36;
+ border-radius:20px;
+}
+.intro{text-align:center;padding:28px 16px 10px}
+.intro h2{color:var(--gold)}
+.toolbar{max-width:1100px;margin:18px auto;padding:0 15px}
+#search{
+ width:100%;padding:13px 16px;border-radius:25px;
+ border:1px solid var(--gold);font-size:16px;
+}
+main{max-width:1100px;margin:auto;padding:0 14px 40px}
+.menu-section{margin:30px 0 42px}
+.section-title{
+ display:flex;align-items:center;gap:12px;
+ color:var(--gold);font-size:clamp(20px,4vw,27px);
+}
+.section-title:after{
+ content:"";height:1px;background:var(--gold);flex:1;
+}
+.menu-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px;
+}
+.food-card{
+ overflow:hidden;border:1.5px solid var(--gold);
+ border-radius:16px;background:var(--cream);
+ color:var(--green);
+}
+.food-card img{
+ width:100%;height:155px;object-fit:cover;display:block;
+}
+.food-info{
+ padding:11px 12px 13px;min-height:88px;
+ display:flex;flex-direction:column;justify-content:space-between;
+}
+.food-name{font-size:16px;font-weight:bold;line-height:1.25}
+.food-price{margin-top:9px;color:var(--red);font-size:19px;font-weight:bold}
+footer{
+ border-top:1px solid var(--gold);background:#061910;
+ text-align:center;padding:30px 15px;color:#d9d0b8;
+}
+footer h2{color:var(--gold)}
+.qr-wrap{
+ margin:18px auto;background:var(--cream);
+ padding:12px;border-radius:12px;width:max-content;
+}
+#qrcode{min-width:170px;min-height:170px;display:grid;place-items:center}
+.footer-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+@media(min-width:700px){
+ .menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .food-card img{height:185px}
+}
+@media(max-width:360px){
+ .food-card img{height:120px}
+ .food-name{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h1 class="brand">HASINI DHABA</h1>
+ <p class="tagline">GOOD FOOD · GOOD MOOD</p>
+ <div class="contact-top">
+  <a href="tel:+917893741419">Call: +91 78937 41419</a>
+  <a href="https://wa.me/917893741419">WhatsApp Us</a>
+ </div>
+</header>
+
+<nav id="categoryNav"></nav>
+
+<div class="intro">
+ <h2>OUR MENU</h2>
+ <p>Freshly prepared · Full of flavour</p>
+</div>
+
+<div class="toolbar">
+ <input id="search" type="search" placeholder="Search dishes...">
+</div>
+
+<main id="menu"></main>
+<div id="empty" style="display:none;text-align:center;padding:35px">
+ No dishes found.
+</div>
+
+<footer>
+ <h2>Visit HASINI DHABA</h2>
+ <p>For orders and enquiries</p>
+ <p><strong>+91 78937 41419</strong></p>
+ <div class="footer-links">
+  <a class="action" href="tel:+917893741419">Call Now</a>
+  <a class="action" href="https://wa.me/917893741419">WhatsApp</a>
+ </div>
+
+ <h3 style="color:#d7b65b">SCAN TO OPEN OUR MENU</h3>
+ <div class="qr-wrap"><div id="qrcode">Loading QR...</div></div>
+ <p>© <span id="year"></span> HASINI DHABA</p>
+</footer>
+
+<script>
+const photoSets={
+ veg:[
+ "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=700",
+ "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=700",
+ "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700"
+ ],
+ egg:[
+ "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=700"
+ ],
+ curry:[
+ "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=700",
+ "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=700",
+ "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=700"
+ ],
+ chicken:[
+ "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=700",
+ "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=700",
+ "https://images.unsplash.com/photo-1608039829572-78524f79c4c7?w=700"
+ ],
+ fish:[
+ "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=700",
+ "https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=700"
+ ],
+ prawn:[
+ "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=700",
+ "https://images.unsplash.com/photo-1625944525533-473f1a3d54e7?w=700"
+ ],
+ biryani:[
+ "https://images.unsplash.com/photo-1563379091339-03246963d51a?w=700",
+ "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=700",
+ "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=700"
+ ],
+ fried:[
+ "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=700",
+ "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=700",
+ "https://images.unsplash.com/photo-1516684732162-798a0062be99?w=700"
+ ]
+};
+
+const sections=[
+["VEG STARTERS","veg",[
+["Veg Manchuria","₹150"],
+["Paneer Manchuria","₹190"],
+["Chilli Paneer","₹200"],
+["Paneer 65","₹200"],
+["Mushroom Manchuria","₹180"],
+["Chilli Mushroom","₹190"],
+["Mushroom 65","₹200"],
+["Pepper Mushroom","₹200"],
+["Mushroom Fry","₹200"],
+["Kaju Fry","₹230"],
+["Crispy Corn","₹180"]
+]],
+["EGG ITEMS","egg",[
+["Egg Bhurji","₹130"],
+["Egg Keema","₹130"],
+["Boiled Egg (2 Pieces)","₹50"],
+["Chilli Egg","₹160"],
+["Egg Manchuria","₹150"]
+]],
+["VEG CURRIES","curry",[
+["Mixed Veg Curry","₹160"],
+["Paneer Curry","₹180"],
+["Kadai Paneer","₹180"],
+["Kaju Paneer","₹220"],
+["Kaju Paneer Masala","₹220"],
+["Paneer Butter Masala","₹220"],
+["Kaju Masala","₹220"],
+["Methi Chaman Curry","₹180"],
+["Mushroom Curry","₹200"],
+["Kaju Mushroom Curry","₹220"],
+["Kaju Tomato","₹200"],
+["Kaju Capsicum","₹200"]
+]],
+["NON-VEG CURRIES","chicken",[
+["Chicken Bone Curry","₹160"],
+["Chicken Boneless Curry","₹220"],
+["Butter Chicken Curry","₹230"],
+["Kadai Chicken","₹230"],
+["Chicken Bone Masala","₹230"],
+["Chicken Maharaja","₹240"],
+["Kaju Chicken Curry","₹250"],
+["Punjabi Chicken Curry","₹240"],
+["Mixed Non-Veg Curry (Chicken, Prawn, Fish, Mutton)","₹300"],
+["Mutton Curry","₹320"],
+["Prawn Curry","₹240"]
+]],
+["NON-VEG STARTERS","chicken",[
+["Chicken Lollipop (4/6 Pieces)","₹200/₹280"],
+["Chilli Wings (10 Pieces)","₹200"],
+["Chicken Manchuria","₹220"],
+["Chilli Chicken","₹220"],
+["Chicken 65","₹230"],
+["R.R. Chicken","₹240"],
+["Lemon Chicken","₹240"],
+["Pepper Chicken","₹230"],
+["Kaju Nut Chicken","₹260"],
+["Dragon Chicken","₹240"],
+["Chicken Majestic","₹240"],
+["Chicken 555","₹240"],
+["Chicken Boneless Fry","₹230"],
+["Chicken Bone Fry","₹180"],
+["Chicken Bone Roast","₹190"],
+["Chicken Joint Roast","₹120"],
+["Kousu Pitta Fry (1 Piece)","₹120"],
+["Mutton Fry","₹300"],
+["Alla Vaddin Chicken (Spicy)","₹260"],
+["Crispy Chicken","₹240"]
+]],
+["FISH STARTERS","fish",[
+["Apollo Fish Fry","₹200"],
+["Apollo Fish Roast","₹180"],
+["Chilli Fish","₹180"],
+["Fish Fry (2 Pieces, Bone)","₹150"]
+]],
+["PRAWN STARTERS","prawn",[
+["Prawn Fry","₹230"],
+["Chilli Prawn","₹250"],
+["Loose Prawn","₹220"],
+["Prawn 65","₹220"],
+["Prawn Manchuria","₹230"],
+["Mutton Fry","₹320"]
+]],
+["NON-VEG BIRYANIS","biryani",[
+["Dum Biryani","₹200/₹300"],
+["Fry Piece Biryani","₹190/₹290"],
+["Apollo Fish Biryani","₹220/₹300"],
+["Moghalai Biryani","₹230/₹330"],
+["Prawns Biryani","₹230/₹340"],
+["S.P. Prawns Biryani","₹250/₹360"],
+["Mixed Biryani (Chicken, Fish, Prawn, Mutton)","₹420"],
+["Mixed Moghalai (Chicken, Fish, Prawn, Egg)","₹280/₹400"],
+["Mutton Biryani","₹300/₹430"],
+["Mutton Moghalai","₹320/₹450"],
+["Kollipara Biryani (4 Pieces)","₹320"],
+["Egg Biryani (2 Eggs)","₹180"],
+["Plain Biryani","₹120"]
+]],
+["NON-VEG FRIED RICE (RED / FULL)","fried",[
+["Egg Fried Rice","₹120/₹200"],
+["Chicken Fried Rice","₹180/₹250"],
+["S.P. Chicken Fried Rice","₹220/₹320"],
+["Prawn Fried Rice","₹200/₹300"],
+["S.P. Prawn Fried Rice","₹250/₹350"],
+["Apollo Fish Fried Rice","₹200/₹280"],
+["Mixed Fried Rice (Chicken, Fish, Prawn)","₹260/₹360"]
+]],
+["FRIED RICE (NORMAL RICE)","fried",[
+["Veg Fried Rice","₹80"],
+["Egg Fried Rice","₹100"],
+["Chicken Fried Rice","₹160"],
+["Prawn Fried Rice","₹180"],
+["Mixed Fried Rice (Chicken, Fish, Prawn)","₹230"],
+["Apollo Fish Fried Rice","₹180"],
+["S.P. Prawn Fried Rice","₹220/₹300"],
+["S.P. Mushroom Fried Rice","₹200/₹280"]
+]],
+["VEG FRIED RICE","veg",[
+["Veg Fried Rice","₹100/₹160"],
+["S.P. Veg Fried Rice","₹180/₹250"],
+["Kaju Fried Rice","₹190/₹280"],
+["Paneer Fried Rice","₹180/₹260"],
+["Mushroom Fried Rice","₹160/₹240"],
+["Mixed Veg Fried Rice (Kaju, Paneer, Mushroom)","₹200/₹300"]
+]]
+];
+
+const menu=document.getElementById("menu");
+const nav=document.getElementById("categoryNav");
+
+function renderMenu(filter=""){
+ menu.innerHTML="";
+ let shown=0;
+
+ sections.forEach((section,si)=>{
+  const [title,type,items]=section;
+  const matched=items.filter(item=>
+   item[0].toLowerCase().includes(filter.toLowerCase())
+  );
+  if(!matched.length)return;
+  shown+=matched.length;
+
+  const sectionEl=document.createElement("section");
+  sectionEl.className="menu-section";
+  sectionEl.id="section-"+si;
+
+  const heading=document.createElement("h2");
+  heading.className="section-title";
+  heading.textContent=title;
+  sectionEl.appendChild(heading);
+
+  const grid=document.createElement("div");
+  grid.className="menu-grid";
+
+  matched.forEach(item=>{
+   const originalIndex=items.indexOf(item);
+   const pics=photoSets[type];
+   const card=document.createElement("article");
+   card.className="food-card";
+
+   const img=document.createElement("img");
+   img.src=pics[originalIndex%pics.length];
+   img.alt=item[0];
+   img.loading="lazy";
+   img.onerror=()=>img.style.display="none";
+
+   const info=document.createElement("div");
+   info.className="food-info";
+
+   const name=document.createElement("div");
+   name.className="food-name";
+   name.textContent=item[0];
+
+   const price=document.createElement("div");
+   price.className="food-price";
+   price.textContent=item[1];
+
+   info.append(name,price);
+   card.append(img,info);
+   grid.appendChild(card);
+  });
+
+  sectionEl.appendChild(grid);
+  menu.appendChild(sectionEl);
+ });
+
+ document.getElementById("empty").style.display=
+  shown?"none":"block";
+}
+
+sections.forEach((s,i)=>{
+ const a=document.createElement("a");
+ a.href="#section-"+i;
+ a.textContent=s[0];
+ nav.appendChild(a);
+});
+
+document.getElementById("search").addEventListener(
+ "input",e=>renderMenu(e.target.value)
+);
+
+renderMenu();
+document.getElementById("year").textContent=new Date().getFullYear();
+
+(function makeQR(){
+ const target=document.getElementById("qrcode");
+ const script=document.createElement("script");
+ script.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+ script.onload=()=>{
+  target.innerHTML="";
+  new QRCode(target,{
+   text:window.location.href,
+   width:170,
+   height:170,
+   colorDark:"#09251b",
+   colorLight:"#f7f0dc",
+   correctLevel:QRCode.CorrectLevel.H
+  });
+ };
+ script.onerror=()=>{
+  target.textContent="QR code needs an internet connection.";
+ };
+ document.head.appendChild(script);
+})();
+</script>
+</body>
+</html>
